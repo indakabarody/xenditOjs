@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE locale SYSTEM "../../../../../lib/pkp/dtd/locale.dtd">
+
+<!--
+  * plugins/paymethod/xendit/locale/zh_CN/locale.xml
+  *
+  * Copyright (c) 2026 Indaka Barody
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Localization strings for the zh_CN (Simplified Chinese) locale.
+  -->
+
+<locale name="zh_CN" full_name="简体中文">
+	<message key="plugins.paymethod.xendit.displayName">Xendit 费用支付</message>
+	<message key="plugins.paymethod.xendit.description">付款将通过 Xendit 支付网关服务处理。</message>
+	<message key="plugins.paymethod.xendit">Xendit 费用支付</message>
+	<message key="plugins.paymethod.xendit.settings">Xendit 支付设置</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey">Secret API Key</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.description">请输入您的 Xendit 控制台（Settings &gt; API Keys）中的 Secret API Key。测试模式请使用以 xnd_development_ 开头的密钥，正式模式请使用以 xnd_production_ 开头的密钥。</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.required">选择 Xendit 费用支付时，必须填写 Xendit Secret API Key。</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken">Webhook Verification Token</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.description">请输入与当前环境（Test 或 Live）匹配的 Xendit 控制台（Settings &gt; Webhooks）中的 Webhook Verification Token。</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.required">选择 Xendit 费用支付时，必须填写 Xendit Webhook Verification Token。</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration">账单有效期（分钟）</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.description">指定未支付的 Xendit 账单的有效分钟数（1 至 525600 分钟；默认为 1440 分钟，即 24 小时）。</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.invalid">账单有效期必须为 1 至 525600 分钟之间的整数。</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl">Webhook 回调 URL</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.description">请在 Xendit 控制台 &gt; Settings &gt; Webhooks 的 Invoices Paid 事件中配置以下 URL：</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copy">复制</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copied">已复制！</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.title">支付完成</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.message">您的付款已通过 Xendit 成功接收并处理。</message>
+	<message key="plugins.paymethod.xendit.paymentPending.title">等待支付确认</message>
+	<message key="plugins.paymethod.xendit.paymentPending.message">您的付款正在等待 Xendit 确认。请按照提供的指引完成付款；付款确认后系统将自动处理您的订单。</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.title">支付失败或已过期</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.message">您的付款未能完成或已过期。请重试或联系期刊管理员寻求帮助。</message>
+	<message key="plugins.paymethod.xendit.error">处理您的 Xendit 付款时发生交易错误。请联系期刊管理员了解详情。</message>
+	<message key="plugins.paymethod.xendit.error.title">支付错误</message>
+	<message key="plugins.paymethod.xendit.error.unsupportedCurrency">Xendit Invoices API 不支持货币 {$currency}。支持的货币：{$supportedCurrencies}。</message>
+	<message key="plugins.paymethod.xendit.error.invalidAmount">无效的支付金额：{$amount}。</message>
+	<message key="plugins.paymethod.xendit.error.missingContext">无法确定此付款所属的期刊上下文。</message>
+	<message key="plugins.paymethod.xendit.error.invalidQueuedPayment">无效或未知的待处理付款 ID：{$queuedPaymentId}。</message>
+	<message key="plugins.paymethod.xendit.error.missingExternalId">缺少或无效的 Xendit 外部账单标识符。</message>
+	<message key="plugins.paymethod.xendit.error.contextMismatch">付款上下文与当前期刊不匹配。</message>
+	<message key="plugins.paymethod.xendit.error.currencyMismatch">付款货币不匹配：预期 {$expected}，收到 {$received}。</message>
+	<message key="plugins.paymethod.xendit.error.amountMismatch">付款金额不匹配：预期 {$expected}，收到 {$received}。</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackToken">无效或缺失的 Xendit Webhook 验证令牌。</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackRequest">无效或不完整的 Xendit Webhook 回调请求。</message>
+	<message key="plugins.paymethod.xendit.error.userNotFound">无法找到与待处理付款 ID {$queuedPaymentId} 关联的用户账号。</message>
+	<message key="plugins.paymethod.xendit.error.apiRequest">Xendit API 请求失败：{$message}</message>
+	<message key="plugins.paymethod.xendit.error.invalidApiResponse">Xendit API 返回了无效或空的响应。</message>
+	<message key="plugins.paymethod.xendit.error.missingInvoiceUrl">Xendit API 未返回有效的账单支付链接（状态：{$status}）。</message>
+	<message key="plugins.paymethod.xendit.error.transactionException">Xendit 交易异常：{$message}</message>
+	<message key="plugins.paymethod.xendit.error.callbackException">Xendit 回调异常：{$message}</message>
+	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
+	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Xendit Webhook 收到外部 ID {$externalId} 的未支付状态 {$status}。</message>
+</locale>

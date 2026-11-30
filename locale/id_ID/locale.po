@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XenditPaymentPlugin 1.0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30T21:00:00+07:00\n"
+"PO-Revision-Date: 2026-11-30T21:00:00+07:00\n"
+"Last-Translator: Indaka Barody\n"
+"Language-Team: Indonesian\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "plugins.paymethod.xendit.displayName"
+msgstr "Pembayaran Biaya Xendit"
+
+msgid "plugins.paymethod.xendit.description"
+msgstr "Pembayaran akan diproses menggunakan layanan payment gateway Xendit."
+
+msgid "plugins.paymethod.xendit"
+msgstr "Pembayaran Biaya Xendit"
+
+msgid "plugins.paymethod.xendit.settings"
+msgstr "Pengaturan Pembayaran Xendit"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey"
+msgstr "Secret API Key"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.description"
+msgstr "Masukkan Secret API Key dari Dashboard Xendit Anda (Settings > API Keys). Gunakan kunci berawalan xnd_development_ untuk Mode Uji Coba (Test) atau xnd_production_ untuk Mode Langsung (Live)."
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.required"
+msgstr "Secret API Key Xendit wajib diisi saat Pembayaran Biaya Xendit dipilih."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken"
+msgstr "Webhook Verification Token"
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.description"
+msgstr "Masukkan Webhook Verification Token dari Dashboard Xendit Anda (Settings > Webhooks) yang sesuai dengan lingkungan aktif (Test atau Live)."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.required"
+msgstr "Webhook Verification Token Xendit wajib diisi saat Pembayaran Biaya Xendit dipilih."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration"
+msgstr "Masa Berlaku Tagihan (Menit)"
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.description"
+msgstr "Tentukan berapa menit tagihan Xendit yang belum dibayar tetap berlaku (1 hingga 525600 menit; bawaan 1440 atau 24 jam)."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.invalid"
+msgstr "Masa berlaku tagihan harus berupa bilangan bulat antara 1 hingga 525600 menit."
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl"
+msgstr "URL Callback Webhook"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.description"
+msgstr "Konfigurasikan URL berikut pada Dashboard Xendit > Settings > Webhooks untuk event Invoices Paid:"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copy"
+msgstr "Salin"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copied"
+msgstr "Tersalin!"
+
+msgid "plugins.paymethod.xendit.paymentComplete.title"
+msgstr "Pembayaran Selesai"
+
+msgid "plugins.paymethod.xendit.paymentComplete.message"
+msgstr "Pembayaran Anda telah diterima dan diproses melalui Xendit."
+
+msgid "plugins.paymethod.xendit.paymentPending.title"
+msgstr "Pembayaran Menunggu Konfirmasi"
+
+msgid "plugins.paymethod.xendit.paymentPending.message"
+msgstr "Pembayaran Anda saat ini menunggu konfirmasi dari Xendit. Silakan selesaikan pembayaran sesuai instruksi yang diberikan; pesanan Anda akan diproses secara otomatis setelah pembayaran terkonfirmasi."
+
+msgid "plugins.paymethod.xendit.paymentFailed.title"
+msgstr "Pembayaran Gagal atau Kedaluwarsa"
+
+msgid "plugins.paymethod.xendit.paymentFailed.message"
+msgstr "Pembayaran Anda tidak dapat diselesaikan atau telah kedaluwarsa. Silakan coba kembali atau hubungi manajer jurnal untuk bantuan."
+
+msgid "plugins.paymethod.xendit.error"
+msgstr "Terjadi kesalahan transaksi saat memproses pembayaran Xendit Anda. Silakan hubungi manajer jurnal untuk informasi lebih lanjut."
+
+msgid "plugins.paymethod.xendit.error.title"
+msgstr "Kesalahan Pembayaran"
+
+msgid "plugins.paymethod.xendit.error.unsupportedCurrency"
+msgstr "Xendit Invoices API tidak mendukung mata uang {$currency}. Mata uang yang didukung: {$supportedCurrencies}."
+
+msgid "plugins.paymethod.xendit.error.invalidAmount"
+msgstr "Nominal pembayaran tidak valid: {$amount}."
+
+msgid "plugins.paymethod.xendit.error.missingContext"
+msgstr "Tidak dapat menentukan konteks jurnal untuk pembayaran ini."
+
+msgid "plugins.paymethod.xendit.error.invalidQueuedPayment"
+msgstr "ID antrean pembayaran tidak valid atau tidak ditemukan: {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.missingExternalId"
+msgstr "Pengenal eksternal tagihan Xendit tidak ditemukan atau tidak valid."
+
+msgid "plugins.paymethod.xendit.error.contextMismatch"
+msgstr "Konteks pembayaran tidak sesuai dengan jurnal saat ini."
+
+msgid "plugins.paymethod.xendit.error.currencyMismatch"
+msgstr "Mata uang pembayaran tidak sesuai: diharapkan {$expected}, diterima {$received}."
+
+msgid "plugins.paymethod.xendit.error.amountMismatch"
+msgstr "Nominal pembayaran tidak sesuai: diharapkan {$expected}, diterima {$received}."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackToken"
+msgstr "Token verifikasi webhook Xendit tidak valid atau tidak ditemukan."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackRequest"
+msgstr "Permintaan callback webhook Xendit tidak valid atau tidak lengkap."
+
+msgid "plugins.paymethod.xendit.error.userNotFound"
+msgstr "Tidak dapat menemukan akun pengguna yang terkait dengan ID antrean pembayaran {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.apiRequest"
+msgstr "Permintaan API Xendit gagal: {$message}"
+
+msgid "plugins.paymethod.xendit.error.invalidApiResponse"
+msgstr "API Xendit mengembalikan respons yang tidak valid atau kosong."
+
+msgid "plugins.paymethod.xendit.error.missingInvoiceUrl"
+msgstr "API Xendit tidak mengembalikan URL pembayaran tagihan yang valid (status: {$status})."
+
+msgid "plugins.paymethod.xendit.error.transactionException"
+msgstr "Kesalahan transaksi Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.error.callbackException"
+msgstr "Kesalahan callback Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.callback.ok"
+msgstr "OK"
+
+msgid "plugins.paymethod.xendit.callback.nonPaidLog"
+msgstr "Webhook Xendit menerima status non-paid {$status} untuk external ID {$externalId}."

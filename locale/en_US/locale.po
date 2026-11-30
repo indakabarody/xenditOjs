@@ -1,0 +1,141 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XenditPaymentPlugin 1.0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30T21:00:00+07:00\n"
+"PO-Revision-Date: 2026-11-30T21:00:00+07:00\n"
+"Last-Translator: Indaka Barody\n"
+"Language-Team: English\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.paymethod.xendit.displayName"
+msgstr "Xendit Fee Payment"
+
+msgid "plugins.paymethod.xendit.description"
+msgstr "Payments will be processed using the Xendit payment gateway service."
+
+msgid "plugins.paymethod.xendit"
+msgstr "Xendit Fee Payment"
+
+msgid "plugins.paymethod.xendit.settings"
+msgstr "Xendit Payment Settings"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey"
+msgstr "Secret API Key"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.description"
+msgstr "Enter the Secret API Key from your Xendit Dashboard (Settings > API Keys). Use a key prefixed with xnd_development_ for Test Mode or xnd_production_ for Live Mode."
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.required"
+msgstr "A Xendit Secret API Key is required when Xendit Fee Payment is selected."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken"
+msgstr "Webhook Verification Token"
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.description"
+msgstr "Enter the Webhook Verification Token from your Xendit Dashboard (Settings > Webhooks) matching your active environment (Test or Live)."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.required"
+msgstr "A Xendit Webhook Verification Token is required when Xendit Fee Payment is selected."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration"
+msgstr "Invoice Expiry Duration (Minutes)"
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.description"
+msgstr "Specify how many minutes an unpaid Xendit invoice remains valid (1 to 525600 minutes; default is 1440, which equals 24 hours)."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.invalid"
+msgstr "The invoice expiry duration must be a whole number between 1 and 525600 minutes."
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl"
+msgstr "Webhook Callback URL"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.description"
+msgstr "Configure the following URL under Xendit Dashboard > Settings > Webhooks for the Invoices Paid event:"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copy"
+msgstr "Copy"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copied"
+msgstr "Copied!"
+
+msgid "plugins.paymethod.xendit.paymentComplete.title"
+msgstr "Payment Completed"
+
+msgid "plugins.paymethod.xendit.paymentComplete.message"
+msgstr "Your payment has been received and processed via Xendit."
+
+msgid "plugins.paymethod.xendit.paymentPending.title"
+msgstr "Payment Pending"
+
+msgid "plugins.paymethod.xendit.paymentPending.message"
+msgstr "Your payment is currently pending confirmation from Xendit. Please complete your payment using the instructions provided; your order will be fulfilled automatically once payment is confirmed."
+
+msgid "plugins.paymethod.xendit.paymentFailed.title"
+msgstr "Payment Failed or Expired"
+
+msgid "plugins.paymethod.xendit.paymentFailed.message"
+msgstr "Your payment could not be completed or has expired. Please try again or contact the journal manager for assistance."
+
+msgid "plugins.paymethod.xendit.error"
+msgstr "A transaction error occurred while processing your Xendit payment. Please contact the journal manager for details."
+
+msgid "plugins.paymethod.xendit.error.title"
+msgstr "Payment Error"
+
+msgid "plugins.paymethod.xendit.error.unsupportedCurrency"
+msgstr "Xendit Invoices API does not support currency {$currency}. Supported currencies: {$supportedCurrencies}."
+
+msgid "plugins.paymethod.xendit.error.invalidAmount"
+msgstr "Invalid payment amount: {$amount}."
+
+msgid "plugins.paymethod.xendit.error.missingContext"
+msgstr "Unable to determine the journal context for this payment."
+
+msgid "plugins.paymethod.xendit.error.invalidQueuedPayment"
+msgstr "Invalid or unknown queued payment ID: {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.missingExternalId"
+msgstr "Missing or invalid Xendit external invoice identifier."
+
+msgid "plugins.paymethod.xendit.error.contextMismatch"
+msgstr "Payment context does not match the current journal."
+
+msgid "plugins.paymethod.xendit.error.currencyMismatch"
+msgstr "Payment currency mismatch: expected {$expected}, received {$received}."
+
+msgid "plugins.paymethod.xendit.error.amountMismatch"
+msgstr "Payment amount mismatch: expected {$expected}, received {$received}."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackToken"
+msgstr "Invalid or missing Xendit webhook verification token."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackRequest"
+msgstr "Invalid or incomplete Xendit webhook callback request."
+
+msgid "plugins.paymethod.xendit.error.userNotFound"
+msgstr "Unable to locate the user account associated with queued payment ID {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.apiRequest"
+msgstr "Xendit API request failed: {$message}"
+
+msgid "plugins.paymethod.xendit.error.invalidApiResponse"
+msgstr "Xendit API returned an invalid or empty response."
+
+msgid "plugins.paymethod.xendit.error.missingInvoiceUrl"
+msgstr "Xendit API did not return a valid invoice checkout URL (status: {$status})."
+
+msgid "plugins.paymethod.xendit.error.transactionException"
+msgstr "Xendit transaction exception: {$message}"
+
+msgid "plugins.paymethod.xendit.error.callbackException"
+msgstr "Xendit callback exception: {$message}"
+
+msgid "plugins.paymethod.xendit.callback.ok"
+msgstr "OK"
+
+msgid "plugins.paymethod.xendit.callback.nonPaidLog"
+msgstr "Xendit webhook received non-paid status {$status} for external ID {$externalId}."

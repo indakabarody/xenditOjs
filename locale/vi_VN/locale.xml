@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE locale SYSTEM "../../../../../lib/pkp/dtd/locale.dtd">
+
+<!--
+  * plugins/paymethod/xendit/locale/vi_VN/locale.xml
+  *
+  * Copyright (c) 2026 Indaka Barody
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Localization strings for the vi_VN (Vietnamese) locale.
+  -->
+
+<locale name="vi_VN" full_name="Tiếng Việt">
+	<message key="plugins.paymethod.xendit.displayName">Thanh toán phí qua Xendit</message>
+	<message key="plugins.paymethod.xendit.description">Các khoản thanh toán sẽ được xử lý thông qua cổng thanh toán Xendit.</message>
+	<message key="plugins.paymethod.xendit">Thanh toán phí qua Xendit</message>
+	<message key="plugins.paymethod.xendit.settings">Cài đặt thanh toán Xendit</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey">Secret API Key</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.description">Nhập Secret API Key từ Bảng điều khiển Xendit của bạn (Settings &gt; API Keys). Sử dụng khóa bắt đầu bằng xnd_development_ cho Chế độ Thử nghiệm (Test Mode) hoặc xnd_production_ cho Chế độ Trực tiếp (Live Mode).</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.required">Bắt buộc phải nhập Secret API Key của Xendit khi chọn Thanh toán phí qua Xendit.</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken">Webhook Verification Token</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.description">Nhập Webhook Verification Token từ Bảng điều khiển Xendit của bạn (Settings &gt; Webhooks) phù hợp với môi trường đang hoạt động (Test hoặc Live).</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.required">Bắt buộc phải nhập Webhook Verification Token của Xendit khi chọn Thanh toán phí qua Xendit.</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration">Thời hạn hiệu lực hóa đơn (Phút)</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.description">Chỉ định số phút mà hóa đơn Xendit chưa thanh toán vẫn còn hiệu lực (từ 1 đến 525600 phút; mặc định là 1440, tương đương 24 giờ).</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.invalid">Thời hạn hiệu lực hóa đơn phải là số nguyên từ 1 đến 525600 phút.</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl">URL Callback Webhook</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.description">Cấu hình URL sau trong Bảng điều khiển Xendit &gt; Settings &gt; Webhooks cho sự kiện Invoices Paid:</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copy">Sao chép</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copied">Đã sao chép!</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.title">Thanh toán hoàn tất</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.message">Khoản thanh toán của bạn đã được tiếp nhận và xử lý qua Xendit.</message>
+	<message key="plugins.paymethod.xendit.paymentPending.title">Thanh toán đang chờ xác nhận</message>
+	<message key="plugins.paymethod.xendit.paymentPending.message">Khoản thanh toán của bạn hiện đang chờ xác nhận từ Xendit. Vui lòng hoàn tất thanh toán theo hướng dẫn được cung cấp; đơn hàng của bạn sẽ được xử lý tự động sau khi thanh toán được xác nhận.</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.title">Thanh toán thất bại hoặc đã hết hạn</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.message">Khoản thanh toán của bạn không thể hoàn tất hoặc đã hết hạn. Vui lòng thử lại hoặc liên hệ quản lý tạp chí để được hỗ trợ.</message>
+	<message key="plugins.paymethod.xendit.error">Đã xảy ra lỗi giao dịch khi xử lý thanh toán Xendit của bạn. Vui lòng liên hệ quản lý tạp chí để biết thêm chi tiết.</message>
+	<message key="plugins.paymethod.xendit.error.title">Lỗi thanh toán</message>
+	<message key="plugins.paymethod.xendit.error.unsupportedCurrency">Xendit Invoices API không hỗ trợ đơn vị tiền tệ {$currency}. Các đơn vị tiền tệ được hỗ trợ: {$supportedCurrencies}.</message>
+	<message key="plugins.paymethod.xendit.error.invalidAmount">Số tiền thanh toán không hợp lệ: {$amount}.</message>
+	<message key="plugins.paymethod.xendit.error.missingContext">Không thể xác định ngữ cảnh tạp chí cho khoản thanh toán này.</message>
+	<message key="plugins.paymethod.xendit.error.invalidQueuedPayment">ID thanh toán đang chờ không hợp lệ hoặc không tìm thấy: {$queuedPaymentId}.</message>
+	<message key="plugins.paymethod.xendit.error.missingExternalId">Thiếu hoặc không hợp lệ mã định danh hóa đơn bên ngoài của Xendit.</message>
+	<message key="plugins.paymethod.xendit.error.contextMismatch">Ngữ cảnh thanh toán không khớp với tạp chí hiện tại.</message>
+	<message key="plugins.paymethod.xendit.error.currencyMismatch">Đơn vị tiền tệ thanh toán không khớp: mong đợi {$expected}, nhận được {$received}.</message>
+	<message key="plugins.paymethod.xendit.error.amountMismatch">Số tiền thanh toán không khớp: mong đợi {$expected}, nhận được {$received}.</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackToken">Mã xác minh webhook Xendit không hợp lệ hoặc bị thiếu.</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackRequest">Yêu cầu callback webhook Xendit không hợp lệ hoặc không đầy đủ.</message>
+	<message key="plugins.paymethod.xendit.error.userNotFound">Không thể tìm thấy tài khoản người dùng liên kết với ID thanh toán đang chờ {$queuedPaymentId}.</message>
+	<message key="plugins.paymethod.xendit.error.apiRequest">Yêu cầu API Xendit thất bại: {$message}</message>
+	<message key="plugins.paymethod.xendit.error.invalidApiResponse">API Xendit trả về phản hồi không hợp lệ hoặc trống.</message>
+	<message key="plugins.paymethod.xendit.error.missingInvoiceUrl">API Xendit không trả về URL thanh toán hóa đơn hợp lệ (trạng thái: {$status}).</message>
+	<message key="plugins.paymethod.xendit.error.transactionException">Ngoại lệ giao dịch Xendit: {$message}</message>
+	<message key="plugins.paymethod.xendit.error.callbackException">Ngoại lệ callback Xendit: {$message}</message>
+	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
+	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Webhook Xendit nhận được trạng thái chưa thanh toán {$status} cho external ID {$externalId}.</message>
+</locale>

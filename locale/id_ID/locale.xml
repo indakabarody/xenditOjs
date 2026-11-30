@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE locale SYSTEM "../../../../../lib/pkp/dtd/locale.dtd">
+
+<!--
+  * plugins/paymethod/xendit/locale/id_ID/locale.xml
+  *
+  * Copyright (c) 2026 Indaka Barody
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Localization strings for the id_ID (Bahasa Indonesia) locale.
+  -->
+
+<locale name="id_ID" full_name="Bahasa Indonesia">
+	<message key="plugins.paymethod.xendit.displayName">Pembayaran Biaya Xendit</message>
+	<message key="plugins.paymethod.xendit.description">Pembayaran akan diproses menggunakan layanan payment gateway Xendit.</message>
+	<message key="plugins.paymethod.xendit">Pembayaran Biaya Xendit</message>
+	<message key="plugins.paymethod.xendit.settings">Pengaturan Pembayaran Xendit</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey">Secret API Key</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.description">Masukkan Secret API Key dari Dashboard Xendit Anda (Settings &gt; API Keys). Gunakan kunci berawalan xnd_development_ untuk Mode Uji Coba (Test) atau xnd_production_ untuk Mode Langsung (Live).</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.required">Secret API Key Xendit wajib diisi saat Pembayaran Biaya Xendit dipilih.</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken">Webhook Verification Token</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.description">Masukkan Webhook Verification Token dari Dashboard Xendit Anda (Settings &gt; Webhooks) yang sesuai dengan lingkungan aktif (Test atau Live).</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.required">Webhook Verification Token Xendit wajib diisi saat Pembayaran Biaya Xendit dipilih.</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration">Masa Berlaku Tagihan (Menit)</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.description">Tentukan berapa menit tagihan Xendit yang belum dibayar tetap berlaku (1 hingga 525600 menit; bawaan 1440 atau 24 jam).</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.invalid">Masa berlaku tagihan harus berupa bilangan bulat antara 1 hingga 525600 menit.</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl">URL Callback Webhook</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.description">Konfigurasikan URL berikut pada Dashboard Xendit &gt; Settings &gt; Webhooks untuk event Invoices Paid:</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copy">Salin</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copied">Tersalin!</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.title">Pembayaran Selesai</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.message">Pembayaran Anda telah diterima dan diproses melalui Xendit.</message>
+	<message key="plugins.paymethod.xendit.paymentPending.title">Pembayaran Menunggu Konfirmasi</message>
+	<message key="plugins.paymethod.xendit.paymentPending.message">Pembayaran Anda saat ini menunggu konfirmasi dari Xendit. Silakan selesaikan pembayaran sesuai instruksi yang diberikan; pesanan Anda akan diproses secara otomatis setelah pembayaran terkonfirmasi.</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.title">Pembayaran Gagal atau Kedaluwarsa</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.message">Pembayaran Anda tidak dapat diselesaikan atau telah kedaluwarsa. Silakan coba kembali atau hubungi manajer jurnal untuk bantuan.</message>
+	<message key="plugins.paymethod.xendit.error">Terjadi kesalahan transaksi saat memproses pembayaran Xendit Anda. Silakan hubungi manajer jurnal untuk informasi lebih lanjut.</message>
+	<message key="plugins.paymethod.xendit.error.title">Kesalahan Pembayaran</message>
+	<message key="plugins.paymethod.xendit.error.unsupportedCurrency">Xendit Invoices API tidak mendukung mata uang {$currency}. Mata uang yang didukung: {$supportedCurrencies}.</message>
+	<message key="plugins.paymethod.xendit.error.invalidAmount">Nominal pembayaran tidak valid: {$amount}.</message>
+	<message key="plugins.paymethod.xendit.error.missingContext">Tidak dapat menentukan konteks jurnal untuk pembayaran ini.</message>
+	<message key="plugins.paymethod.xendit.error.invalidQueuedPayment">ID antrean pembayaran tidak valid atau tidak ditemukan: {$queuedPaymentId}.</message>
+	<message key="plugins.paymethod.xendit.error.missingExternalId">Pengenal eksternal tagihan Xendit tidak ditemukan atau tidak valid.</message>
+	<message key="plugins.paymethod.xendit.error.contextMismatch">Konteks pembayaran tidak sesuai dengan jurnal saat ini.</message>
+	<message key="plugins.paymethod.xendit.error.currencyMismatch">Mata uang pembayaran tidak sesuai: diharapkan {$expected}, diterima {$received}.</message>
+	<message key="plugins.paymethod.xendit.error.amountMismatch">Nominal pembayaran tidak sesuai: diharapkan {$expected}, diterima {$received}.</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackToken">Token verifikasi webhook Xendit tidak valid atau tidak ditemukan.</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackRequest">Permintaan callback webhook Xendit tidak valid atau tidak lengkap.</message>
+	<message key="plugins.paymethod.xendit.error.userNotFound">Tidak dapat menemukan akun pengguna yang terkait dengan ID antrean pembayaran {$queuedPaymentId}.</message>
+	<message key="plugins.paymethod.xendit.error.apiRequest">Permintaan API Xendit gagal: {$message}</message>
+	<message key="plugins.paymethod.xendit.error.invalidApiResponse">API Xendit mengembalikan respons yang tidak valid atau kosong.</message>
+	<message key="plugins.paymethod.xendit.error.missingInvoiceUrl">API Xendit tidak mengembalikan URL pembayaran tagihan yang valid (status: {$status}).</message>
+	<message key="plugins.paymethod.xendit.error.transactionException">Kesalahan transaksi Xendit: {$message}</message>
+	<message key="plugins.paymethod.xendit.error.callbackException">Kesalahan callback Xendit: {$message}</message>
+	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
+	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Webhook Xendit menerima status non-paid {$status} untuk external ID {$externalId}.</message>
+</locale>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE locale SYSTEM "../../../../../lib/pkp/dtd/locale.dtd">
+
+<!--
+  * plugins/paymethod/xendit/locale/th_TH/locale.xml
+  *
+  * Copyright (c) 2026 Indaka Barody
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Localization strings for the th_TH (Thai) locale.
+  -->
+
+<locale name="th_TH" full_name="ภาษาไทย">
+	<message key="plugins.paymethod.xendit.displayName">การชำระค่าธรรมเนียมผ่าน Xendit</message>
+	<message key="plugins.paymethod.xendit.description">การชำระเงินจะดำเนินการผ่านบริการเกตเวย์การชำระเงิน Xendit</message>
+	<message key="plugins.paymethod.xendit">การชำระค่าธรรมเนียมผ่าน Xendit</message>
+	<message key="plugins.paymethod.xendit.settings">การตั้งค่าการชำระเงิน Xendit</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey">Secret API Key</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.description">กรอก Secret API Key จากแดชบอร์ด Xendit ของคุณ (Settings &gt; API Keys) ใช้คีย์ที่ขึ้นต้นด้วย xnd_development_ สำหรับโหมดทดสอบ (Test Mode) หรือ xnd_production_ สำหรับโหมดใช้งานจริง (Live Mode)</message>
+	<message key="plugins.paymethod.xendit.settings.secretApiKey.required">จำเป็นต้องระบุ Secret API Key ของ Xendit เมื่อเลือกการชำระค่าธรรมเนียมผ่าน Xendit</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken">Webhook Verification Token</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.description">กรอก Webhook Verification Token จากแดชบอร์ด Xendit ของคุณ (Settings &gt; Webhooks) ให้ตรงกับสภาพแวดล้อมที่ใช้งานอยู่ (Test หรือ Live)</message>
+	<message key="plugins.paymethod.xendit.settings.webhookToken.required">จำเป็นต้องระบุ Webhook Verification Token ของ Xendit เมื่อเลือกการชำระค่าธรรมเนียมผ่าน Xendit</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration">ระยะเวลาหมดอายุใบแจ้งหนี้ (นาที)</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.description">ระบุจำนวนนาทีที่ใบแจ้งหนี้ Xendit ที่ยังไม่ได้ชำระจะยังคงใช้งานได้ (1 ถึง 525600 นาที ค่าเริ่มต้นคือ 1440 นาที หรือ 24 ชั่วโมง)</message>
+	<message key="plugins.paymethod.xendit.settings.invoiceDuration.invalid">ระยะเวลาหมดอายุใบแจ้งหนี้ต้องเป็นจำนวนเต็มระหว่าง 1 ถึง 525600 นาที</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl">URL สำหรับรับ Webhook Callback</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.description">ตั้งค่า URL ต่อไปนี้ในแดชบอร์ด Xendit &gt; Settings &gt; Webhooks สำหรับเหตุการณ์ Invoices Paid:</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copy">คัดลอก</message>
+	<message key="plugins.paymethod.xendit.settings.callbackUrl.copied">คัดลอกแล้ว!</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.title">ชำระเงินเสร็จสมบูรณ์</message>
+	<message key="plugins.paymethod.xendit.paymentComplete.message">ระบบได้รับและดำเนินการชำระเงินของคุณผ่าน Xendit เรียบร้อยแล้ว</message>
+	<message key="plugins.paymethod.xendit.paymentPending.title">รอการยืนยันการชำระเงิน</message>
+	<message key="plugins.paymethod.xendit.paymentPending.message">การชำระเงินของคุณอยู่ระหว่างรอการยืนยันจาก Xendit กรุณาชำระเงินตามคำแนะนำที่ได้รับ ระบบจะดำเนินการรายการของคุณโดยอัตโนมัติเมื่อยืนยันการชำระเงินแล้ว</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.title">การชำระเงินล้มเหลวหรือหมดอายุ</message>
+	<message key="plugins.paymethod.xendit.paymentFailed.message">ไม่สามารถดำเนินการชำระเงินของคุณได้หรือใบแจ้งหนี้หมดอายุแล้ว กรุณาลองใหม่อีกครั้งหรือติดต่อผู้จัดการวารสารเพื่อขอความช่วยเหลือ</message>
+	<message key="plugins.paymethod.xendit.error">เกิดข้อผิดพลาดในการทำรายการขณะดำเนินการชำระเงินผ่าน Xendit กรุณาติดต่อผู้จัดการวารสารสำหรับรายละเอียดเพิ่มเติม</message>
+	<message key="plugins.paymethod.xendit.error.title">ข้อผิดพลาดในการชำระเงิน</message>
+	<message key="plugins.paymethod.xendit.error.unsupportedCurrency">Xendit Invoices API ไม่รองรับสกุลเงิน {$currency} สกุลเงินที่รองรับ: {$supportedCurrencies}</message>
+	<message key="plugins.paymethod.xendit.error.invalidAmount">จำนวนเงินที่ชำระไม่ถูกต้อง: {$amount}</message>
+	<message key="plugins.paymethod.xendit.error.missingContext">ไม่สามารถระบุบริบทของวารสารสำหรับการชำระเงินนี้ได้</message>
+	<message key="plugins.paymethod.xendit.error.invalidQueuedPayment">รหัสคิวการชำระเงินไม่ถูกต้องหรือไม่พบ: {$queuedPaymentId}</message>
+	<message key="plugins.paymethod.xendit.error.missingExternalId">ไม่พบรหัสอ้างอิงภายนอกของใบแจ้งหนี้ Xendit หรือรหัสไม่ถูกต้อง</message>
+	<message key="plugins.paymethod.xendit.error.contextMismatch">บริบทของการชำระเงินไม่ตรงกับวารสารปัจจุบัน</message>
+	<message key="plugins.paymethod.xendit.error.currencyMismatch">สกุลเงินที่ชำระไม่ตรงกัน: คาดหวัง {$expected} ได้รับ {$received}</message>
+	<message key="plugins.paymethod.xendit.error.amountMismatch">จำนวนเงินที่ชำระไม่ตรงกัน: คาดหวัง {$expected} ได้รับ {$received}</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackToken">โทเคนยืนยัน Webhook ของ Xendit ไม่ถูกต้องหรือไม่มีข้อมูล</message>
+	<message key="plugins.paymethod.xendit.error.invalidCallbackRequest">คำขอ Webhook Callback ของ Xendit ไม่ถูกต้องหรือไม่สมบูรณ์</message>
+	<message key="plugins.paymethod.xendit.error.userNotFound">ไม่พบบัญชีผู้ใช้ที่เชื่อมโยงกับรหัสคิวการชำระเงิน {$queuedPaymentId}</message>
+	<message key="plugins.paymethod.xendit.error.apiRequest">คำขอ Xendit API ล้มเหลว: {$message}</message>
+	<message key="plugins.paymethod.xendit.error.invalidApiResponse">Xendit API ส่งคืนการตอบกลับที่ไม่ถูกต้องหรือว่างเปล่า</message>
+	<message key="plugins.paymethod.xendit.error.missingInvoiceUrl">Xendit API ไม่ได้ส่งคืน URL สำหรับชำระเงินที่ถูกต้อง (สถานะ: {$status})</message>
+	<message key="plugins.paymethod.xendit.error.transactionException">ข้อผิดพลาดของรายการ Xendit: {$message}</message>
+	<message key="plugins.paymethod.xendit.error.callbackException">ข้อผิดพลาดของ Callback Xendit: {$message}</message>
+	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
+	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Webhook ของ Xendit ได้รับสถานะที่ยังไม่ได้ชำระ {$status} สำหรับ external ID {$externalId}</message>
+</locale>

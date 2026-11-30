@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XenditPaymentPlugin 1.0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30T21:20:00+07:00\n"
+"PO-Revision-Date: 2026-11-30T21:20:00+07:00\n"
+"Last-Translator: Indaka Barody\n"
+"Language-Team: Vietnamese\n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "plugins.paymethod.xendit.displayName"
+msgstr "Thanh toán phí qua Xendit"
+
+msgid "plugins.paymethod.xendit.description"
+msgstr "Các khoản thanh toán sẽ được xử lý thông qua cổng thanh toán Xendit."
+
+msgid "plugins.paymethod.xendit"
+msgstr "Thanh toán phí qua Xendit"
+
+msgid "plugins.paymethod.xendit.settings"
+msgstr "Cài đặt thanh toán Xendit"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey"
+msgstr "Secret API Key"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.description"
+msgstr "Nhập Secret API Key từ Bảng điều khiển Xendit của bạn (Settings > API Keys). Sử dụng khóa bắt đầu bằng xnd_development_ cho Chế độ Thử nghiệm (Test Mode) hoặc xnd_production_ cho Chế độ Trực tiếp (Live Mode)."
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.required"
+msgstr "Bắt buộc phải nhập Secret API Key của Xendit khi chọn Thanh toán phí qua Xendit."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken"
+msgstr "Webhook Verification Token"
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.description"
+msgstr "Nhập Webhook Verification Token từ Bảng điều khiển Xendit của bạn (Settings > Webhooks) phù hợp với môi trường đang hoạt động (Test hoặc Live)."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.required"
+msgstr "Bắt buộc phải nhập Webhook Verification Token của Xendit khi chọn Thanh toán phí qua Xendit."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration"
+msgstr "Thời hạn hiệu lực hóa đơn (Phút)"
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.description"
+msgstr "Chỉ định số phút mà hóa đơn Xendit chưa thanh toán vẫn còn hiệu lực (từ 1 đến 525600 phút; mặc định là 1440, tương đương 24 giờ)."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.invalid"
+msgstr "Thời hạn hiệu lực hóa đơn phải là số nguyên từ 1 đến 525600 phút."
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl"
+msgstr "URL Callback Webhook"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.description"
+msgstr "Cấu hình URL sau trong Bảng điều khiển Xendit > Settings > Webhooks cho sự kiện Invoices Paid:"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copy"
+msgstr "Sao chép"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copied"
+msgstr "Đã sao chép!"
+
+msgid "plugins.paymethod.xendit.paymentComplete.title"
+msgstr "Thanh toán hoàn tất"
+
+msgid "plugins.paymethod.xendit.paymentComplete.message"
+msgstr "Khoản thanh toán của bạn đã được tiếp nhận và xử lý qua Xendit."
+
+msgid "plugins.paymethod.xendit.paymentPending.title"
+msgstr "Thanh toán đang chờ xác nhận"
+
+msgid "plugins.paymethod.xendit.paymentPending.message"
+msgstr "Khoản thanh toán của bạn hiện đang chờ xác nhận từ Xendit. Vui lòng hoàn tất thanh toán theo hướng dẫn được cung cấp; đơn hàng của bạn sẽ được xử lý tự động sau khi thanh toán được xác nhận."
+
+msgid "plugins.paymethod.xendit.paymentFailed.title"
+msgstr "Thanh toán thất bại hoặc đã hết hạn"
+
+msgid "plugins.paymethod.xendit.paymentFailed.message"
+msgstr "Khoản thanh toán của bạn không thể hoàn tất hoặc đã hết hạn. Vui lòng thử lại hoặc liên hệ quản lý tạp chí để được hỗ trợ."
+
+msgid "plugins.paymethod.xendit.error"
+msgstr "Đã xảy ra lỗi giao dịch khi xử lý thanh toán Xendit của bạn. Vui lòng liên hệ quản lý tạp chí để biết thêm chi tiết."
+
+msgid "plugins.paymethod.xendit.error.title"
+msgstr "Lỗi thanh toán"
+
+msgid "plugins.paymethod.xendit.error.unsupportedCurrency"
+msgstr "Xendit Invoices API không hỗ trợ đơn vị tiền tệ {$currency}. Các đơn vị tiền tệ được hỗ trợ: {$supportedCurrencies}."
+
+msgid "plugins.paymethod.xendit.error.invalidAmount"
+msgstr "Số tiền thanh toán không hợp lệ: {$amount}."
+
+msgid "plugins.paymethod.xendit.error.missingContext"
+msgstr "Không thể xác định ngữ cảnh tạp chí cho khoản thanh toán này."
+
+msgid "plugins.paymethod.xendit.error.invalidQueuedPayment"
+msgstr "ID thanh toán đang chờ không hợp lệ hoặc không tìm thấy: {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.missingExternalId"
+msgstr "Thiếu hoặc không hợp lệ mã định danh hóa đơn bên ngoài của Xendit."
+
+msgid "plugins.paymethod.xendit.error.contextMismatch"
+msgstr "Ngữ cảnh thanh toán không khớp với tạp chí hiện tại."
+
+msgid "plugins.paymethod.xendit.error.currencyMismatch"
+msgstr "Đơn vị tiền tệ thanh toán không khớp: mong đợi {$expected}, nhận được {$received}."
+
+msgid "plugins.paymethod.xendit.error.amountMismatch"
+msgstr "Số tiền thanh toán không khớp: mong đợi {$expected}, nhận được {$received}."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackToken"
+msgstr "Mã xác minh webhook Xendit không hợp lệ hoặc bị thiếu."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackRequest"
+msgstr "Yêu cầu callback webhook Xendit không hợp lệ hoặc không đầy đủ."
+
+msgid "plugins.paymethod.xendit.error.userNotFound"
+msgstr "Không thể tìm thấy tài khoản người dùng liên kết với ID thanh toán đang chờ {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.apiRequest"
+msgstr "Yêu cầu API Xendit thất bại: {$message}"
+
+msgid "plugins.paymethod.xendit.error.invalidApiResponse"
+msgstr "API Xendit trả về phản hồi không hợp lệ hoặc trống."
+
+msgid "plugins.paymethod.xendit.error.missingInvoiceUrl"
+msgstr "API Xendit không trả về URL thanh toán hóa đơn hợp lệ (trạng thái: {$status})."
+
+msgid "plugins.paymethod.xendit.error.transactionException"
+msgstr "Ngoại lệ giao dịch Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.error.callbackException"
+msgstr "Ngoại lệ callback Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.callback.ok"
+msgstr "OK"
+
+msgid "plugins.paymethod.xendit.callback.nonPaidLog"
+msgstr "Webhook Xendit nhận được trạng thái chưa thanh toán {$status} cho external ID {$externalId}."

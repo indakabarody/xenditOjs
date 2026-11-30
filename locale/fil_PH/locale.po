@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XenditPaymentPlugin 1.0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30T21:20:00+07:00\n"
+"PO-Revision-Date: 2026-11-30T21:20:00+07:00\n"
+"Last-Translator: Indaka Barody\n"
+"Language-Team: Filipino\n"
+"Language: fil_PH\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "plugins.paymethod.xendit.displayName"
+msgstr "Pagbabayad ng Bayarin sa Xendit"
+
+msgid "plugins.paymethod.xendit.description"
+msgstr "Ipoproseso ang mga bayad gamit ang serbisyong payment gateway ng Xendit."
+
+msgid "plugins.paymethod.xendit"
+msgstr "Pagbabayad ng Bayarin sa Xendit"
+
+msgid "plugins.paymethod.xendit.settings"
+msgstr "Mga Setting ng Pagbabayad sa Xendit"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey"
+msgstr "Secret API Key"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.description"
+msgstr "Ilagay ang Secret API Key mula sa iyong Xendit Dashboard (Settings > API Keys). Gumamit ng key na nagsisimula sa xnd_development_ para sa Test Mode o xnd_production_ para sa Live Mode."
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.required"
+msgstr "Kinakailangan ang Xendit Secret API Key kapag napili ang Pagbabayad ng Bayarin sa Xendit."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken"
+msgstr "Webhook Verification Token"
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.description"
+msgstr "Ilagay ang Webhook Verification Token mula sa iyong Xendit Dashboard (Settings > Webhooks) na tumutugma sa iyong aktibong environment (Test o Live)."
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.required"
+msgstr "Kinakailangan ang Xendit Webhook Verification Token kapag napili ang Pagbabayad ng Bayarin sa Xendit."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration"
+msgstr "Tagal ng Bisa ng Invoice (Minuto)"
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.description"
+msgstr "Tukuyin kung ilang minuto mananatiling valid ang hindi pa nababayarang Xendit invoice (1 hanggang 525600 minuto; default ay 1440, katumbas ng 24 na oras)."
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.invalid"
+msgstr "Ang tagal ng bisa ng invoice ay dapat na buong numero sa pagitan ng 1 at 525600 minuto."
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl"
+msgstr "Webhook Callback URL"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.description"
+msgstr "I-configure ang sumusunod na URL sa Xendit Dashboard > Settings > Webhooks para sa Invoices Paid event:"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copy"
+msgstr "Kopyahin"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copied"
+msgstr "Nakopya na!"
+
+msgid "plugins.paymethod.xendit.paymentComplete.title"
+msgstr "Nakumpleto ang Pagbabayad"
+
+msgid "plugins.paymethod.xendit.paymentComplete.message"
+msgstr "Natanggap at naproseso na ang iyong bayad sa pamamagitan ng Xendit."
+
+msgid "plugins.paymethod.xendit.paymentPending.title"
+msgstr "Naghihintay ng Kumpirmasyon ang Pagbabayad"
+
+msgid "plugins.paymethod.xendit.paymentPending.message"
+msgstr "Kasalukuyang naghihintay ng kumpirmasyon mula sa Xendit ang iyong bayad. Mangyaring kumpletuhin ang pagbabayad ayon sa ibinigay na tagubilin; awtomatikong ipoproseso ang iyong order kapag nakumpirma na ang bayad."
+
+msgid "plugins.paymethod.xendit.paymentFailed.title"
+msgstr "Nabigo o Nag-expire ang Pagbabayad"
+
+msgid "plugins.paymethod.xendit.paymentFailed.message"
+msgstr "Hindi nakumpleto o nag-expire na ang iyong pagbabayad. Mangyaring subukan muli o makipag-ugnayan sa tagapamahala ng journal para sa tulong."
+
+msgid "plugins.paymethod.xendit.error"
+msgstr "Nagkaroon ng error sa transaksyon habang pinoproseso ang iyong pagbabayad sa Xendit. Mangyaring makipag-ugnayan sa tagapamahala ng journal para sa mga detalye."
+
+msgid "plugins.paymethod.xendit.error.title"
+msgstr "Error sa Pagbabayad"
+
+msgid "plugins.paymethod.xendit.error.unsupportedCurrency"
+msgstr "Hindi sinusuportahan ng Xendit Invoices API ang perang {$currency}. Mga sinusuportahang pera: {$supportedCurrencies}."
+
+msgid "plugins.paymethod.xendit.error.invalidAmount"
+msgstr "Hindi wastong halaga ng bayad: {$amount}."
+
+msgid "plugins.paymethod.xendit.error.missingContext"
+msgstr "Hindi matukoy ang konteksto ng journal para sa pagbabayad na ito."
+
+msgid "plugins.paymethod.xendit.error.invalidQueuedPayment"
+msgstr "Hindi wasto o hindi kilalang queued payment ID: {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.missingExternalId"
+msgstr "Nawawala o hindi wasto ang external invoice identifier ng Xendit."
+
+msgid "plugins.paymethod.xendit.error.contextMismatch"
+msgstr "Hindi tumutugma ang konteksto ng pagbabayad sa kasalukuyang journal."
+
+msgid "plugins.paymethod.xendit.error.currencyMismatch"
+msgstr "Hindi tumutugma ang pera ng pagbabayad: inaasahan ay {$expected}, natanggap ay {$received}."
+
+msgid "plugins.paymethod.xendit.error.amountMismatch"
+msgstr "Hindi tumutugma ang halaga ng pagbabayad: inaasahan ay {$expected}, natanggap ay {$received}."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackToken"
+msgstr "Hindi wasto o nawawala ang Xendit webhook verification token."
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackRequest"
+msgstr "Hindi wasto o hindi kumpleto ang Xendit webhook callback request."
+
+msgid "plugins.paymethod.xendit.error.userNotFound"
+msgstr "Hindi mahanap ang user account na nauugnay sa queued payment ID {$queuedPaymentId}."
+
+msgid "plugins.paymethod.xendit.error.apiRequest"
+msgstr "Nabigo ang kahilingan sa Xendit API: {$message}"
+
+msgid "plugins.paymethod.xendit.error.invalidApiResponse"
+msgstr "Nagbalik ang Xendit API ng hindi wasto o walang lamang tugon."
+
+msgid "plugins.paymethod.xendit.error.missingInvoiceUrl"
+msgstr "Hindi nagbalik ang Xendit API ng wastong invoice checkout URL (status: {$status})."
+
+msgid "plugins.paymethod.xendit.error.transactionException"
+msgstr "Eksepsyon sa transaksyon ng Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.error.callbackException"
+msgstr "Eksepsyon sa callback ng Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.callback.ok"
+msgstr "OK"
+
+msgid "plugins.paymethod.xendit.callback.nonPaidLog"
+msgstr "Nakatanggap ang Xendit webhook ng hindi bayad na status na {$status} para sa external ID {$externalId}."

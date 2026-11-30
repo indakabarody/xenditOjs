@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XenditPaymentPlugin 1.0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30T21:20:00+07:00\n"
+"PO-Revision-Date: 2026-11-30T21:20:00+07:00\n"
+"Last-Translator: Indaka Barody\n"
+"Language-Team: Thai\n"
+"Language: th_TH\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "plugins.paymethod.xendit.displayName"
+msgstr "การชำระค่าธรรมเนียมผ่าน Xendit"
+
+msgid "plugins.paymethod.xendit.description"
+msgstr "การชำระเงินจะดำเนินการผ่านบริการเกตเวย์การชำระเงิน Xendit"
+
+msgid "plugins.paymethod.xendit"
+msgstr "การชำระค่าธรรมเนียมผ่าน Xendit"
+
+msgid "plugins.paymethod.xendit.settings"
+msgstr "การตั้งค่าการชำระเงิน Xendit"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey"
+msgstr "Secret API Key"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.description"
+msgstr "กรอก Secret API Key จากแดชบอร์ด Xendit ของคุณ (Settings > API Keys) ใช้คีย์ที่ขึ้นต้นด้วย xnd_development_ สำหรับโหมดทดสอบ (Test Mode) หรือ xnd_production_ สำหรับโหมดใช้งานจริง (Live Mode)"
+
+msgid "plugins.paymethod.xendit.settings.secretApiKey.required"
+msgstr "จำเป็นต้องระบุ Secret API Key ของ Xendit เมื่อเลือกการชำระค่าธรรมเนียมผ่าน Xendit"
+
+msgid "plugins.paymethod.xendit.settings.webhookToken"
+msgstr "Webhook Verification Token"
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.description"
+msgstr "กรอก Webhook Verification Token จากแดชบอร์ด Xendit ของคุณ (Settings > Webhooks) ให้ตรงกับสภาพแวดล้อมที่ใช้งานอยู่ (Test หรือ Live)"
+
+msgid "plugins.paymethod.xendit.settings.webhookToken.required"
+msgstr "จำเป็นต้องระบุ Webhook Verification Token ของ Xendit เมื่อเลือกการชำระค่าธรรมเนียมผ่าน Xendit"
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration"
+msgstr "ระยะเวลาหมดอายุใบแจ้งหนี้ (นาที)"
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.description"
+msgstr "ระบุจำนวนนาทีที่ใบแจ้งหนี้ Xendit ที่ยังไม่ได้ชำระจะยังคงใช้งานได้ (1 ถึง 525600 นาที ค่าเริ่มต้นคือ 1440 นาที หรือ 24 ชั่วโมง)"
+
+msgid "plugins.paymethod.xendit.settings.invoiceDuration.invalid"
+msgstr "ระยะเวลาหมดอายุใบแจ้งหนี้ต้องเป็นจำนวนเต็มระหว่าง 1 ถึง 525600 นาที"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl"
+msgstr "URL สำหรับรับ Webhook Callback"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.description"
+msgstr "ตั้งค่า URL ต่อไปนี้ในแดชบอร์ด Xendit > Settings > Webhooks สำหรับเหตุการณ์ Invoices Paid:"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copy"
+msgstr "คัดลอก"
+
+msgid "plugins.paymethod.xendit.settings.callbackUrl.copied"
+msgstr "คัดลอกแล้ว!"
+
+msgid "plugins.paymethod.xendit.paymentComplete.title"
+msgstr "ชำระเงินเสร็จสมบูรณ์"
+
+msgid "plugins.paymethod.xendit.paymentComplete.message"
+msgstr "ระบบได้รับและดำเนินการชำระเงินของคุณผ่าน Xendit เรียบร้อยแล้ว"
+
+msgid "plugins.paymethod.xendit.paymentPending.title"
+msgstr "รอการยืนยันการชำระเงิน"
+
+msgid "plugins.paymethod.xendit.paymentPending.message"
+msgstr "การชำระเงินของคุณอยู่ระหว่างรอการยืนยันจาก Xendit กรุณาชำระเงินตามคำแนะนำที่ได้รับ ระบบจะดำเนินการรายการของคุณโดยอัตโนมัติเมื่อยืนยันการชำระเงินแล้ว"
+
+msgid "plugins.paymethod.xendit.paymentFailed.title"
+msgstr "การชำระเงินล้มเหลวหรือหมดอายุ"
+
+msgid "plugins.paymethod.xendit.paymentFailed.message"
+msgstr "ไม่สามารถดำเนินการชำระเงินของคุณได้หรือใบแจ้งหนี้หมดอายุแล้ว กรุณาลองใหม่อีกครั้งหรือติดต่อผู้จัดการวารสารเพื่อขอความช่วยเหลือ"
+
+msgid "plugins.paymethod.xendit.error"
+msgstr "เกิดข้อผิดพลาดในการทำรายการขณะดำเนินการชำระเงินผ่าน Xendit กรุณาติดต่อผู้จัดการวารสารสำหรับรายละเอียดเพิ่มเติม"
+
+msgid "plugins.paymethod.xendit.error.title"
+msgstr "ข้อผิดพลาดในการชำระเงิน"
+
+msgid "plugins.paymethod.xendit.error.unsupportedCurrency"
+msgstr "Xendit Invoices API ไม่รองรับสกุลเงิน {$currency} สกุลเงินที่รองรับ: {$supportedCurrencies}"
+
+msgid "plugins.paymethod.xendit.error.invalidAmount"
+msgstr "จำนวนเงินที่ชำระไม่ถูกต้อง: {$amount}"
+
+msgid "plugins.paymethod.xendit.error.missingContext"
+msgstr "ไม่สามารถระบุบริบทของวารสารสำหรับการชำระเงินนี้ได้"
+
+msgid "plugins.paymethod.xendit.error.invalidQueuedPayment"
+msgstr "รหัสคิวการชำระเงินไม่ถูกต้องหรือไม่พบ: {$queuedPaymentId}"
+
+msgid "plugins.paymethod.xendit.error.missingExternalId"
+msgstr "ไม่พบรหัสอ้างอิงภายนอกของใบแจ้งหนี้ Xendit หรือรหัสไม่ถูกต้อง"
+
+msgid "plugins.paymethod.xendit.error.contextMismatch"
+msgstr "บริบทของการชำระเงินไม่ตรงกับวารสารปัจจุบัน"
+
+msgid "plugins.paymethod.xendit.error.currencyMismatch"
+msgstr "สกุลเงินที่ชำระไม่ตรงกัน: คาดหวัง {$expected} ได้รับ {$received}"
+
+msgid "plugins.paymethod.xendit.error.amountMismatch"
+msgstr "จำนวนเงินที่ชำระไม่ตรงกัน: คาดหวัง {$expected} ได้รับ {$received}"
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackToken"
+msgstr "โทเคนยืนยัน Webhook ของ Xendit ไม่ถูกต้องหรือไม่มีข้อมูล"
+
+msgid "plugins.paymethod.xendit.error.invalidCallbackRequest"
+msgstr "คำขอ Webhook Callback ของ Xendit ไม่ถูกต้องหรือไม่สมบูรณ์"
+
+msgid "plugins.paymethod.xendit.error.userNotFound"
+msgstr "ไม่พบบัญชีผู้ใช้ที่เชื่อมโยงกับรหัสคิวการชำระเงิน {$queuedPaymentId}"
+
+msgid "plugins.paymethod.xendit.error.apiRequest"
+msgstr "คำขอ Xendit API ล้มเหลว: {$message}"
+
+msgid "plugins.paymethod.xendit.error.invalidApiResponse"
+msgstr "Xendit API ส่งคืนการตอบกลับที่ไม่ถูกต้องหรือว่างเปล่า"
+
+msgid "plugins.paymethod.xendit.error.missingInvoiceUrl"
+msgstr "Xendit API ไม่ได้ส่งคืน URL สำหรับชำระเงินที่ถูกต้อง (สถานะ: {$status})"
+
+msgid "plugins.paymethod.xendit.error.transactionException"
+msgstr "ข้อผิดพลาดของรายการ Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.error.callbackException"
+msgstr "ข้อผิดพลาดของ Callback Xendit: {$message}"
+
+msgid "plugins.paymethod.xendit.callback.ok"
+msgstr "OK"
+
+msgid "plugins.paymethod.xendit.callback.nonPaidLog"
+msgstr "Webhook ของ Xendit ได้รับสถานะที่ยังไม่ได้ชำระ {$status} สำหรับ external ID {$externalId}"
