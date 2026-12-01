@@ -54,4 +54,6 @@
 	<message key="plugins.paymethod.xendit.error.callbackException">Pengecualian panggil balik Xendit: {$message}</message>
 	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
 	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Webhook Xendit menerima status belum dibayar {$status} untuk external ID {$externalId}.</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels">Saluran Pemberitahuan Pelanggan</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels.description">Pilih saluran yang digunakan Xendit untuk menghantar pemberitahuan penciptaan invois, peringatan, dan pengesahan pembayaran kepada pembayar (biarkan semua tidak ditanda untuk menggunakan tetapan lalai Xendit).</message>
 </locale>

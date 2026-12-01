@@ -54,4 +54,6 @@
 	<message key="plugins.paymethod.xendit.error.callbackException">Ngoại lệ callback Xendit: {$message}</message>
 	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
 	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Webhook Xendit nhận được trạng thái chưa thanh toán {$status} cho external ID {$externalId}.</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels">Kênh thông báo cho khách hàng</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels.description">Chọn các kênh Xendit sẽ sử dụng để gửi thông báo tạo hóa đơn, nhắc nhở và xác nhận thanh toán cho người thanh toán (bỏ chọn tất cả để dùng mặc định của tài khoản Xendit).</message>
 </locale>

@@ -66,9 +66,42 @@ class XenditPaymentForm extends Form
             }
 
             $paymentManager = Application::getPaymentManager($journal);
-            $paymentName = $paymentManager->getPaymentName($this->_queuedPayment);
+            $paymentName = trim(strip_tags((string) $paymentManager->getPaymentName($this->_queuedPayment)));
+            $paymentDescription = $this->_buildPaymentDescription($paymentName);
             $queuedPaymentId = (int) $this->_queuedPayment->getId();
             $externalId = $this->_xenditPaymentPlugin->buildExternalId($journal->getId(), $queuedPaymentId);
+
+            $client = $this->_xenditPaymentPlugin->getApiClient($journal->getId());
+
+            // Reuse an existing matching PENDING invoice, or fulfill if already PAID/SETTLED.
+            try {
+                $existingInvoice = $client->getLatestInvoiceByExternalId($externalId);
+                if (is_array($existingInvoice) && !empty($existingInvoice['status'])) {
+                    $existingStatus = strtoupper((string) $existingInvoice['status']);
+                    $existingCurrency = isset($existingInvoice['currency']) ? strtoupper((string) $existingInvoice['currency']) : '';
+                    $existingAmount = isset($existingInvoice['paid_amount']) ? $existingInvoice['paid_amount'] : (isset($existingInvoice['amount']) ? $existingInvoice['amount'] : null);
+                    $isCurrencyMatch = $existingCurrency === '' || $existingCurrency === $currencyCode;
+                    $isAmountMatch = $existingAmount !== null && XenditApiClient::isAmountMatching($paymentAmount, $existingAmount);
+
+                    if (XenditApiClient::isPaidStatus($existingStatus) && $isCurrencyMatch && $isAmountMatch) {
+                        $this->_xenditPaymentPlugin->_fulfillPaymentSafely($request, $journal, $this->_queuedPayment);
+                        $request->redirectUrl($this->_queuedPayment->getRequestUrl());
+                        return;
+                    }
+
+                    if ($existingStatus === XENDIT_STATUS_PENDING) {
+                        if ($isCurrencyMatch && $isAmountMatch && !empty($existingInvoice['invoice_url'])) {
+                            $request->redirectUrl($existingInvoice['invoice_url']);
+                            return;
+                        }
+                        if (!empty($existingInvoice['id'])) {
+                            $client->expireInvoice($existingInvoice['id']);
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                error_log(__('plugins.paymethod.xendit.error.transactionException', ['message' => $e->getMessage()]));
+            }
 
             $user = $request->getUser();
             if (!$user && $this->_queuedPayment->getUserId()) {
@@ -80,6 +113,25 @@ class XenditPaymentForm extends Form
             $givenNames = $user ? trim((string) $user->getLocalizedGivenName()) : '';
             $surname = $user ? trim((string) $user->getLocalizedFamilyName()) : '';
             $phoneNumber = $user ? trim((string) $user->getPhone()) : '';
+            $country = $user ? trim((string) $user->getCountry()) : '';
+            $affiliation = $user ? trim((string) $user->getLocalizedAffiliation()) : '';
+
+            $customerData = [
+                'given_names' => $givenNames,
+                'surname' => $surname,
+                'email' => $email,
+                'mobile_number' => $phoneNumber,
+            ];
+            if ($country !== '' || $affiliation !== '') {
+                $address = [];
+                if ($country !== '') {
+                    $address['country'] = $country;
+                }
+                if ($affiliation !== '') {
+                    $address['street_line1'] = $affiliation;
+                }
+                $customerData['addresses'] = [$address];
+            }
 
             $successRedirectUrl = $request->url($journal->getPath(), 'payment', 'plugin', [$this->_xenditPaymentPlugin->getName(), 'return', $queuedPaymentId, $externalId]);
             $failureRedirectUrl = $request->url($journal->getPath(), 'payment', 'plugin', [$this->_xenditPaymentPlugin->getName(), 'failure', $queuedPaymentId, $externalId]);
@@ -90,27 +142,37 @@ class XenditPaymentForm extends Form
                 'external_id' => $externalId,
                 'amount' => $paymentAmount,
                 'currency' => $currencyCode,
-                'description' => $paymentName,
+                'description' => $paymentDescription,
                 'invoice_duration' => $invoiceDurationSeconds,
                 'payer_email' => $email,
-                'customer' => [
-                    'given_names' => $givenNames,
-                    'surname' => $surname,
-                    'email' => $email,
-                    'mobile_number' => $phoneNumber,
-                ],
+                'customer' => $customerData,
                 'items' => [
                     [
                         'name' => $paymentName,
                         'quantity' => 1,
                         'price' => $paymentAmount,
+                        'url' => $this->_queuedPayment->getRequestUrl(),
                     ],
                 ],
                 'success_redirect_url' => $successRedirectUrl,
                 'failure_redirect_url' => $failureRedirectUrl,
+                'metadata' => [
+                    'ojs_context_id' => (string) $journal->getId(),
+                    'ojs_queued_payment_id' => (string) $queuedPaymentId,
+                    'ojs_payment_type' => (string) $this->_queuedPayment->getType(),
+                    'ojs_assoc_id' => (string) $this->_queuedPayment->getAssocId(),
+                ],
             ];
 
-            $client = $this->_xenditPaymentPlugin->getApiClient($journal->getId());
+            $notificationChannels = $this->_xenditPaymentPlugin->getNotificationChannels($journal->getId());
+            if (!empty($notificationChannels)) {
+                $payload['customer_notification_preference'] = [
+                    'invoice_created' => $notificationChannels,
+                    'invoice_reminder' => $notificationChannels,
+                    'invoice_paid' => $notificationChannels,
+                ];
+            }
+
             $response = $client->createInvoice($payload);
 
             if (!empty($response['invoice_url'])) {
@@ -132,5 +194,43 @@ class XenditPaymentForm extends Form
             ]);
             $templateMgr->display('frontend/pages/message.tpl');
         }
+    }
+
+    /**
+     * Build a descriptive invoice description including article or issue title when applicable.
+     *
+     * @param $baseName string Base payment name from OJSPaymentManager
+     * @return string
+     */
+    function _buildPaymentDescription($baseName)
+    {
+        $description = $baseName;
+        $paymentType = (int) $this->_queuedPayment->getType();
+        $assocId = (int) $this->_queuedPayment->getAssocId();
+
+        if ($assocId <= 0) {
+            return $description;
+        }
+
+        if ((defined('PAYMENT_TYPE_PUBLICATION') && $paymentType === PAYMENT_TYPE_PUBLICATION) || (defined('PAYMENT_TYPE_PURCHASE_ARTICLE') && $paymentType === PAYMENT_TYPE_PURCHASE_ARTICLE)) {
+            $submission = Services::get('submission')->get($assocId);
+            if ($submission) {
+                $title = trim(strip_tags((string) $submission->getLocalizedTitle()));
+                if ($title !== '') {
+                    $description .= ': ' . $title;
+                }
+            }
+        } elseif (defined('PAYMENT_TYPE_PURCHASE_ISSUE') && $paymentType === PAYMENT_TYPE_PURCHASE_ISSUE) {
+            $issueDao = DAORegistry::getDAO('IssueDAO'); /* @var $issueDao IssueDAO */
+            $issue = $issueDao->getById($assocId);
+            if ($issue) {
+                $title = trim(strip_tags((string) $issue->getIssueIdentification()));
+                if ($title !== '') {
+                    $description .= ': ' . $title;
+                }
+            }
+        }
+
+        return $description;
     }
 }

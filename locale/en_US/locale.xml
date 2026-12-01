@@ -54,4 +54,6 @@
 	<message key="plugins.paymethod.xendit.error.callbackException">Xendit callback exception: {$message}</message>
 	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
 	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Xendit webhook received non-paid status {$status} for external ID {$externalId}.</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels">Customer Notification Channels</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels.description">Select which channels Xendit should use to send invoice creation, reminder, and payment confirmation notifications to the payer (leave all unchecked to use Xendit account defaults).</message>
 </locale>

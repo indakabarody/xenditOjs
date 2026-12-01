@@ -54,4 +54,6 @@
 	<message key="plugins.paymethod.xendit.error.callbackException">Xendit 回调异常：{$message}</message>
 	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
 	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Xendit Webhook 收到外部 ID {$externalId} 的未支付状态 {$status}。</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels">客户通知渠道</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels.description">选择 Xendit 用于向付款人发送账单创建、提醒和付款确认通知的渠道（全部不选则使用 Xendit 账户默认设置）。</message>
 </locale>

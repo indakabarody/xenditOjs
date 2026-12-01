@@ -140,3 +140,9 @@ msgstr "OK"
 
 msgid "plugins.paymethod.xendit.callback.nonPaidLog"
 msgstr "Webhook Xendit menerima status non-paid {$status} untuk external ID {$externalId}."
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels"
+msgstr "Saluran Notifikasi Pelanggan"
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels.description"
+msgstr "Pilih saluran yang digunakan Xendit untuk mengirim notifikasi pembuatan tagihan, pengingat, dan konfirmasi pembayaran kepada pembayar (kosongkan semua untuk mengikuti pengaturan bawaan akun Xendit)."

@@ -84,6 +84,7 @@ class XenditPaymentPlugin extends PaymethodPlugin
 
         $callbackUrl = $this->getCallbackUrl($request, $context);
         $invoiceDurationMinutes = $this->getInvoiceDurationMinutes($context->getId());
+        $notificationChannels = $this->getNotificationChannels($context->getId());
 
         $escapedCallbackUrl = htmlspecialchars($callbackUrl, ENT_QUOTES, 'UTF-8');
         $copyLabel = htmlspecialchars(__('plugins.paymethod.xendit.settings.callbackUrl.copy'), ENT_QUOTES, 'UTF-8');
@@ -129,6 +130,31 @@ class XenditPaymentPlugin extends PaymethodPlugin
                 ]),
             )
             ->addField(
+                new \PKP\components\forms\FieldOptions('xenditNotificationChannels', [
+                    'label' => __('plugins.paymethod.xendit.settings.notificationChannels'),
+                    'description' => __('plugins.paymethod.xendit.settings.notificationChannels.description'),
+                    'type' => 'checkbox',
+                    'options' => [['value' => 'email', 'label' => 'Email'], ['value' => 'whatsapp', 'label' => 'WhatsApp'], ['value' => 'sms', 'label' => 'SMS'], ['value' => 'viber', 'label' => 'Viber']],
+                    'value' => $notificationChannels,
+                    'groupId' => 'xenditpayment',
+                ]),
+            )
+            ->addField(
+                new \PKP\components\forms\FieldOptions('xenditNotificationChannels', [
+                    'label' => __('plugins.paymethod.xendit.settings.notificationChannels'),
+                    'description' => __('plugins.paymethod.xendit.settings.notificationChannels.description'),
+                    'type' => 'checkbox',
+                    'options' => [
+                        ['value' => 'email', 'label' => 'Email'],
+                        ['value' => 'whatsapp', 'label' => 'WhatsApp'],
+                        ['value' => 'sms', 'label' => 'SMS'],
+                        ['value' => 'viber', 'label' => 'Viber'],
+                    ],
+                    'value' => $notificationChannels,
+                    'groupId' => 'xenditpayment',
+                ]),
+            )
+            ->addField(
                 new \PKP\components\forms\FieldHTML('xenditCallbackUrlInfo', [
                     'label' => __('plugins.paymethod.xendit.settings.callbackUrl'),
                     'description' => $callbackHtml,
@@ -166,7 +192,24 @@ class XenditPaymentPlugin extends PaymethodPlugin
                         $saveParams[$param] = (int) $trimmed;
                     }
                     break;
+                case 'xenditNotificationChannels':
+                    $allowedChannels = XenditApiClient::getAllowedNotificationChannels();
+                    $filteredChannels = [];
+                    if (is_array($val)) {
+                        foreach ($val as $channel) {
+                            $normalized = strtolower(trim((string) $channel));
+                            if (in_array($normalized, $allowedChannels, true) && !in_array($normalized, $filteredChannels, true)) {
+                                $filteredChannels[] = $normalized;
+                            }
+                        }
+                    }
+                    $saveParams[$param] = $filteredChannels;
+                    break;
             }
+        }
+
+        if (!array_key_exists('xenditNotificationChannels', $saveParams) && array_key_exists('xenditSecretApiKey', $allParams)) {
+            $saveParams['xenditNotificationChannels'] = [];
         }
 
         $contextId = $request->getContext()->getId();
@@ -246,6 +289,25 @@ class XenditPaymentPlugin extends PaymethodPlugin
     }
 
     /**
+     * Get the configured Xendit customer notification channels for a journal context.
+     *
+     * @param $contextId int Journal context ID
+     * @return array
+     */
+    function getNotificationChannels($contextId)
+    {
+        $saved = $this->getSetting($contextId, 'xenditNotificationChannels');
+        if ($saved === null) {
+            return ['email'];
+        }
+        if (!is_array($saved)) {
+            return [];
+        }
+        $allowedChannels = XenditApiClient::getAllowedNotificationChannels();
+        return array_values(array_intersect($saved, $allowedChannels));
+    }
+
+    /**
      * Generate the webhook callback URL for a given journal context.
      *
      * @param $request PKPRequest
@@ -258,7 +320,7 @@ class XenditPaymentPlugin extends PaymethodPlugin
     }
 
     /**
-     * Construct a unique Xendit external_id encoding journal and queued payment IDs.
+     * Construct a deterministic Xendit external_id encoding journal and queued payment IDs.
      *
      * @param $contextId int Journal context ID
      * @param $queuedPaymentId int Queued payment ID
@@ -266,11 +328,11 @@ class XenditPaymentPlugin extends PaymethodPlugin
      */
     function buildExternalId($contextId, $queuedPaymentId)
     {
-        return sprintf('OJS-%d-%d-%d-%04d', (int) $contextId, (int) $queuedPaymentId, time(), mt_rand(1000, 9999));
+        return sprintf('OJS-%d-%d', (int) $contextId, (int) $queuedPaymentId);
     }
 
     /**
-     * Parse a Xendit external_id generated by buildExternalId().
+     * Parse a Xendit external_id generated by buildExternalId() (including legacy timestamped formats).
      *
      * @param $externalId string External invoice identifier
      * @return array|null Associative array with contextId and queuedPaymentId, or null if invalid
@@ -280,7 +342,7 @@ class XenditPaymentPlugin extends PaymethodPlugin
         if (!is_string($externalId)) {
             return null;
         }
-        if (!preg_match('/^OJS-(\d+)-(\d+)-(\d+)(?:-(\d+))?$/', $externalId, $matches)) {
+        if (!preg_match('/^OJS-(\d+)-(\d+)(?:-(\d+))?(?:-(\d+))?$/', $externalId, $matches)) {
             return null;
         }
         return [

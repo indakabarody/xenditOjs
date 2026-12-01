@@ -12,7 +12,7 @@
 <version>
 	<application>xendit</application>
 	<type>plugins.paymethod</type>
-	<release>1.0.0.0</release>
-	<date>2026-11-30</date>
+	<release>1.0.1.0</release>
+	<date>2026-12-01</date>
 	<class>XenditPaymentPlugin</class>
 </version>

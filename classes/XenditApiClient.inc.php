@@ -56,6 +56,16 @@ class XenditApiClient
     }
 
     /**
+     * Get the list of customer notification channels supported by Xendit Invoices API v2.
+     *
+     * @return array
+     */
+    static function getAllowedNotificationChannels()
+    {
+        return ['email', 'whatsapp', 'sms', 'viber'];
+    }
+
+    /**
      * Determine whether the given currency code is supported by Xendit Invoices API v2.
      *
      * @param $currencyCode string Three-letter ISO 4217 currency code
@@ -167,6 +177,23 @@ class XenditApiClient
     }
 
     /**
+     * Expire an existing PENDING Xendit invoice via POST /invoices/{id}/expire!.
+     *
+     * @param $invoiceId string Xendit invoice ID
+     * @return array Decoded JSON invoice object
+     * @throws \Exception If the API request fails or returns an invalid payload
+     */
+    function expireInvoice($invoiceId)
+    {
+        $invoiceId = trim((string) $invoiceId);
+        if ($invoiceId === '') {
+            throw new \Exception(__('plugins.paymethod.xendit.error.invalidApiResponse'));
+        }
+        $url = XENDIT_API_BASE_URL . '/invoices/' . rawurlencode($invoiceId) . '/expire!';
+        return $this->_sendRequest('POST', $url);
+    }
+
+    /**
      * Validate the incoming x-callback-token header against the configured webhook token.
      *
      * @param $incomingToken string|null Token received in the x-callback-token HTTP header
@@ -239,6 +266,27 @@ class XenditApiClient
                     $customer['mobile_number'] = $mobile;
                 }
             }
+            if (!empty($payload['customer']['addresses']) && is_array($payload['customer']['addresses'])) {
+                $addresses = [];
+                foreach ($payload['customer']['addresses'] as $addr) {
+                    if (!is_array($addr)) {
+                        continue;
+                    }
+                    $sanitizedAddr = [];
+                    if (!empty($addr['country'])) {
+                        $sanitizedAddr['country'] = $this->_truncateString($addr['country'], 64);
+                    }
+                    if (!empty($addr['street_line1'])) {
+                        $sanitizedAddr['street_line1'] = $this->_truncateString($addr['street_line1'], 255);
+                    }
+                    if (!empty($sanitizedAddr)) {
+                        $addresses[] = $sanitizedAddr;
+                    }
+                }
+                if (!empty($addresses)) {
+                    $customer['addresses'] = $addresses;
+                }
+            }
             if (!empty($customer)) {
                 $sanitized['customer'] = $customer;
             }
@@ -254,15 +302,62 @@ class XenditApiClient
                 $itemPrice = isset($item['price']) ? self::formatAmount($item['price'], $currency) : 0;
                 $itemQuantity = isset($item['quantity']) ? max(1, (int) $item['quantity']) : 1;
                 if ($itemName !== '' && $itemPrice > 0) {
-                    $items[] = [
+                    $sanitizedItem = [
                         'name' => $itemName,
                         'quantity' => $itemQuantity,
                         'price' => $itemPrice,
                     ];
+                    if (!empty($item['url']) && filter_var(trim((string) $item['url']), FILTER_VALIDATE_URL)) {
+                        $sanitizedItem['url'] = trim((string) $item['url']);
+                    }
+                    $items[] = $sanitizedItem;
                 }
             }
             if (!empty($items)) {
                 $sanitized['items'] = $items;
+            }
+        }
+
+        if (isset($payload['customer_notification_preference']) && is_array($payload['customer_notification_preference'])) {
+            $allowedChannels = self::getAllowedNotificationChannels();
+            $allowedEvents = ['invoice_created', 'invoice_reminder', 'invoice_paid'];
+            $notifPref = [];
+            foreach ($allowedEvents as $event) {
+                if (isset($payload['customer_notification_preference'][$event]) && is_array($payload['customer_notification_preference'][$event])) {
+                    $channels = [];
+                    foreach ($payload['customer_notification_preference'][$event] as $channel) {
+                        $normalizedChannel = strtolower(trim((string) $channel));
+                        if (in_array($normalizedChannel, $allowedChannels, true) && !in_array($normalizedChannel, $channels, true)) {
+                            $channels[] = $normalizedChannel;
+                        }
+                    }
+                    if (!empty($channels)) {
+                        $notifPref[$event] = $channels;
+                    }
+                }
+            }
+            if (!empty($notifPref)) {
+                $sanitized['customer_notification_preference'] = $notifPref;
+            }
+        }
+
+        if (isset($payload['metadata']) && is_array($payload['metadata'])) {
+            $metadata = [];
+            foreach ($payload['metadata'] as $metaKey => $metaVal) {
+                if (count($metadata) >= 50) {
+                    break;
+                }
+                $key = $this->_truncateString($metaKey, 40);
+                if ($key === '' || $metaVal === null || is_array($metaVal) || is_object($metaVal)) {
+                    continue;
+                }
+                $val = $this->_truncateString($metaVal, 500);
+                if ($val !== '') {
+                    $metadata[$key] = $val;
+                }
+            }
+            if (!empty($metadata)) {
+                $sanitized['metadata'] = $metadata;
             }
         }
 

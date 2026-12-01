@@ -54,4 +54,6 @@
 	<message key="plugins.paymethod.xendit.error.callbackException">ข้อผิดพลาดของ Callback Xendit: {$message}</message>
 	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
 	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Webhook ของ Xendit ได้รับสถานะที่ยังไม่ได้ชำระ {$status} สำหรับ external ID {$externalId}</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels">ช่องทางการแจ้งเตือนลูกค้า</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels.description">เลือกช่องทางที่ Xendit จะใช้ส่งการแจ้งเตือนการสร้างใบแจ้งหนี้ การเตือนความจำ และการยืนยันการชำระเงินไปยังผู้ชำระเงิน (ไม่เลือกทั้งหมดเพื่อใช้ค่าเริ่มต้นของบัญชี Xendit)</message>
 </locale>

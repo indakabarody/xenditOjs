@@ -140,3 +140,9 @@ msgstr "OK"
 
 msgid "plugins.paymethod.xendit.callback.nonPaidLog"
 msgstr "Webhook ของ Xendit ได้รับสถานะที่ยังไม่ได้ชำระ {$status} สำหรับ external ID {$externalId}"
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels"
+msgstr "ช่องทางการแจ้งเตือนลูกค้า"
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels.description"
+msgstr "เลือกช่องทางที่ Xendit จะใช้ส่งการแจ้งเตือนการสร้างใบแจ้งหนี้ การเตือนความจำ และการยืนยันการชำระเงินไปยังผู้ชำระเงิน (ไม่เลือกทั้งหมดเพื่อใช้ค่าเริ่มต้นของบัญชี Xendit)"

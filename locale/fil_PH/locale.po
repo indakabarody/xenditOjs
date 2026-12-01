@@ -140,3 +140,9 @@ msgstr "OK"
 
 msgid "plugins.paymethod.xendit.callback.nonPaidLog"
 msgstr "Nakatanggap ang Xendit webhook ng hindi bayad na status na {$status} para sa external ID {$externalId}."
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels"
+msgstr "Mga Channel ng Abiso sa Customer"
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels.description"
+msgstr "Piliin kung aling mga channel ang gagamitin ng Xendit upang magpadala ng abiso sa paggawa ng invoice, paalala, at kumpirmasyon ng pagbabayad (iwanang walang tsek lahat upang gamitin ang default ng Xendit)."

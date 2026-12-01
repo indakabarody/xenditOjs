@@ -54,4 +54,6 @@
 	<message key="plugins.paymethod.xendit.error.callbackException">Eksepsyon sa callback ng Xendit: {$message}</message>
 	<message key="plugins.paymethod.xendit.callback.ok">OK</message>
 	<message key="plugins.paymethod.xendit.callback.nonPaidLog">Nakatanggap ang Xendit webhook ng hindi bayad na status na {$status} para sa external ID {$externalId}.</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels">Mga Channel ng Abiso sa Customer</message>
+	<message key="plugins.paymethod.xendit.settings.notificationChannels.description">Piliin kung aling mga channel ang gagamitin ng Xendit upang magpadala ng abiso sa paggawa ng invoice, paalala, at kumpirmasyon ng pagbabayad (iwanang walang tsek lahat upang gamitin ang default ng Xendit).</message>
 </locale>

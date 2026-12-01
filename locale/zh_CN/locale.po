@@ -140,3 +140,9 @@ msgstr "OK"
 
 msgid "plugins.paymethod.xendit.callback.nonPaidLog"
 msgstr "Xendit Webhook 收到外部 ID {$externalId} 的未支付状态 {$status}。"
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels"
+msgstr "客户通知渠道"
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels.description"
+msgstr "选择 Xendit 用于向付款人发送账单创建、提醒和付款确认通知的渠道（全部不选则使用 Xendit 账户默认设置）。"

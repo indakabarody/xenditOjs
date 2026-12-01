@@ -139,3 +139,9 @@ msgstr "OK"
 
 msgid "plugins.paymethod.xendit.callback.nonPaidLog"
 msgstr "Xendit webhook received non-paid status {$status} for external ID {$externalId}."
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels"
+msgstr "Customer Notification Channels"
+
+msgid "plugins.paymethod.xendit.settings.notificationChannels.description"
+msgstr "Select which channels Xendit should use to send invoice creation, reminder, and payment confirmation notifications to the payer (leave all unchecked to use Xendit account defaults)."
