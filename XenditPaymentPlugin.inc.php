@@ -134,16 +134,6 @@ class XenditPaymentPlugin extends PaymethodPlugin
                     'label' => __('plugins.paymethod.xendit.settings.notificationChannels'),
                     'description' => __('plugins.paymethod.xendit.settings.notificationChannels.description'),
                     'type' => 'checkbox',
-                    'options' => [['value' => 'email', 'label' => 'Email'], ['value' => 'whatsapp', 'label' => 'WhatsApp'], ['value' => 'sms', 'label' => 'SMS'], ['value' => 'viber', 'label' => 'Viber']],
-                    'value' => $notificationChannels,
-                    'groupId' => 'xenditpayment',
-                ]),
-            )
-            ->addField(
-                new \PKP\components\forms\FieldOptions('xenditNotificationChannels', [
-                    'label' => __('plugins.paymethod.xendit.settings.notificationChannels'),
-                    'description' => __('plugins.paymethod.xendit.settings.notificationChannels.description'),
-                    'type' => 'checkbox',
                     'options' => [
                         ['value' => 'email', 'label' => 'Email'],
                         ['value' => 'whatsapp', 'label' => 'WhatsApp'],
